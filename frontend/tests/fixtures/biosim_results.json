@@ -1,0 +1,16 @@
+{
+ "count": 1,
+ "runs": [
+  {
+   "created_at": "2026-01-01T00:00:00Z",
+   "id": "00000000-0000-4000-8000-000000000001",
+   "model_id": "quorum.canonical",
+   "model_version": "1.0.0",
+   "quantitative_claim_supported": false,
+   "run_hash": "6d64db1119e6a3ee63477feec4f9631c5ce7f6155a5de8a8bf5fe91393543c49",
+   "solver_success": true,
+   "stability_ok": true,
+   "weakest_evidence_level": "assumed"
+  }
+ ]
+}

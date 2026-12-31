@@ -1,0 +1,16 @@
+{
+ "count": 1,
+ "proteins": [
+  {
+   "accession": "FIXTURE001",
+   "biological_function": null,
+   "data_source": "frontend fixture capture",
+   "evidence_level": "literature_reported",
+   "id": "00000000-0000-4000-8000-000000000004",
+   "name": "LasR transcriptional regulator",
+   "organism": "Pseudomonas aeruginosa",
+   "sequence_length": 19,
+   "structure_reference": null
+  }
+ ]
+}

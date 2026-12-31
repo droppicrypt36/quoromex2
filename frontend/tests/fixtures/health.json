@@ -1,0 +1,59 @@
+{
+ "authentication": {
+  "enabled": false,
+  "scheme": null,
+  "warning": "QUOROMEX_API_KEY is not set: this deployment is unauthenticated."
+ },
+ "database": {
+  "dialect": "sqlite",
+  "error": null,
+  "reachable": true
+ },
+ "engines": {
+  "biosim": {
+   "available": true,
+   "registered_models": 6
+  },
+  "molecular": {
+   "descriptor_backend": {
+    "available": true,
+    "capabilities": [
+     "descriptors",
+     "canonical_smiles",
+     "inchikey",
+     "fingerprint",
+     "similarity"
+    ],
+    "install_hint": null,
+    "name": "rdkit",
+    "version": "2026.09.3"
+   },
+   "interaction_engines": [
+    {
+     "available": false,
+     "configuration_requirements": {
+      "QUOROMEX_VINA_BINARY": "Absolute path to the vina executable.",
+      "exhaustiveness": "Search exhaustiveness; report it with every score.",
+      "receptor_pdbqt": "Prepared receptor structure (PDBQT).",
+      "search_box": "Centre (x, y, z) and size (x, y, z) in angstroms.",
+      "seed": "Random seed, required for reproducible scores."
+     },
+     "implemented": false,
+     "method": "docking",
+     "name": "autodock_vina",
+     "version": null
+    }
+   ]
+  }
+ },
+ "environment": "development",
+ "numerical_environment": {
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "quoromex": "0.1.0",
+  "scipy": "1.18.1"
+ },
+ "status": "ok",
+ "version": "0.1.0"
+}

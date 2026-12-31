@@ -1,0 +1,99 @@
+{
+ "baseline_metric": 1.9559893610445105,
+ "entries": [
+  {
+   "absolute_sensitivity": -3.921780469133723,
+   "baseline_value": 0.5,
+   "metric_high": 1.8628470660138958,
+   "metric_low": 2.058936089470582,
+   "normalised_sensitivity": -1.0025055726886642,
+   "parameter": "gamma",
+   "perturbed_high": 0.525,
+   "perturbed_low": 0.475,
+   "unit": "1/h"
+  },
+  {
+   "absolute_sensitivity": 1.9559893613433137,
+   "baseline_value": 1.0,
+   "metric_high": 2.053788829064166,
+   "metric_low": 1.8581898929298346,
+   "normalised_sensitivity": 1.0000000001527631,
+   "parameter": "beta",
+   "perturbed_high": 1.05,
+   "perturbed_low": 0.95,
+   "unit": "a.u./h"
+  },
+  {
+   "absolute_sensitivity": 0.0820826461353507,
+   "baseline_value": 2.0,
+   "metric_high": 1.963455517574806,
+   "metric_low": 1.947038988347736,
+   "normalised_sensitivity": 0.08392954253239707,
+   "parameter": "n",
+   "perturbed_high": 2.1,
+   "perturbed_low": 1.9,
+   "unit": "dimensionless"
+  },
+  {
+   "absolute_sensitivity": 0.08648813741609188,
+   "baseline_value": 1.0,
+   "metric_high": 1.9599992177655732,
+   "metric_low": 1.951350404023964,
+   "normalised_sensitivity": 0.04421707967261472,
+   "parameter": "alpha",
+   "perturbed_high": 1.05,
+   "perturbed_low": 0.95,
+   "unit": "a.u./(a.u.*h)"
+  },
+  {
+   "absolute_sensitivity": 0.08648780929875857,
+   "baseline_value": 1.0,
+   "metric_high": 1.9599992031779567,
+   "metric_low": 1.9513504222480809,
+   "normalised_sensitivity": 0.0442169119225544,
+   "parameter": "K",
+   "perturbed_high": 1.05,
+   "perturbed_low": 0.95,
+   "unit": "a.u."
+  },
+  {
+   "absolute_sensitivity": -0.1721505763435925,
+   "baseline_value": 0.5,
+   "metric_high": 1.9515874672321403,
+   "metric_low": 1.96019499604932,
+   "normalised_sensitivity": -0.04400601040377413,
+   "parameter": "Ks",
+   "perturbed_high": 0.525,
+   "perturbed_low": 0.475,
+   "unit": "a.u."
+  },
+  {
+   "absolute_sensitivity": -0.2868863054779659,
+   "baseline_value": 0.3,
+   "metric_high": 1.951587854345263,
+   "metric_low": 1.960194443509602,
+   "normalised_sensitivity": -0.04400120642651657,
+   "parameter": "delta",
+   "perturbed_high": 0.315,
+   "perturbed_low": 0.285,
+   "unit": "1/h"
+  },
+  {
+   "absolute_sensitivity": 2.430705942080278e-06,
+   "baseline_value": 0.8,
+   "metric_high": 1.955989447331109,
+   "metric_low": 1.9559892528746337,
+   "normalised_sensitivity": 9.941591669117325e-07,
+   "parameter": "r",
+   "perturbed_high": 0.8400000000000001,
+   "perturbed_low": 0.76,
+   "unit": "1/h"
+  }
+ ],
+ "method": "one-at-a-time central finite difference",
+ "metric": "final_V",
+ "model_id": "quorum.canonical",
+ "notice": "Local sensitivity around one point in parameter space. It does not explore interactions and is not a global sensitivity analysis.",
+ "relative_step": 0.05,
+ "skipped_parameters": []
+}

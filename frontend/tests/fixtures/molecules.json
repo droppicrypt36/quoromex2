@@ -1,0 +1,18 @@
+{
+ "count": 1,
+ "molecules": [
+  {
+   "chemical_class": "furanone",
+   "created_at": "2026-01-01T00:00:00Z",
+   "data_source": "frontend fixture capture",
+   "evidence_level": "literature_reported",
+   "id": "00000000-0000-4000-8000-000000000002",
+   "inchikey": "UNYNVICDCJHOPO-UHFFFAOYSA-N",
+   "molecular_weight": 128.12699999999995,
+   "name": "4-hydroxy-2,5-dimethyl-3(2H)-furanone",
+   "origin": "natural_product",
+   "smiles": "CC1=C(O)C(=O)OC1C",
+   "source_organism": null
+  }
+ ]
+}

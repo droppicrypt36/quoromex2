@@ -237,6 +237,10 @@ VIEWS.biosim = async (root) => {
   const paramBox = el("div", { class: "grid cols-4" });
   const icBox = el("div", { class: "grid cols-3" });
   const describeBox = el("div", {});
+  // Declared before first use: the solver and initial-condition panels below
+  // call field() while building, so a later `const` would be in the temporal
+  // dead zone and throw as soon as this view opened.
+  const field = (label, input) => el("div", { class: "field" }, el("label", {}, label), input);
 
   controls.innerHTML = "";
   controls.append(
@@ -296,8 +300,6 @@ VIEWS.biosim = async (root) => {
       );
     }
   }
-
-  const field = (label, input) => el("div", { class: "field" }, el("label", {}, label), input);
 
   function collect() {
     const description = state.currentModel;

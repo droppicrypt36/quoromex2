@@ -1,0 +1,39 @@
+{
+ "canonical_smiles": "CC1=C(O)C(=O)OC1C",
+ "inchikey": "UNYNVICDCJHOPO-UHFFFAOYSA-N",
+ "input_smiles": "CC1OC(=O)C(O)=C1C",
+ "lipinski": {
+  "checks": {
+   "hba_under_10": true,
+   "hbd_under_5": true,
+   "logp_under_5": true,
+   "mw_under_500": true
+  },
+  "evaluable": 4,
+  "interpretation": "Descriptive physicochemical filter only. It is not a prediction of activity, safety or quorum-quenching effect.",
+  "violations": 0
+ },
+ "properties": {
+  "aromatic_rings": 0,
+  "backend": "rdkit",
+  "backend_version": "2026.09.3",
+  "compound_id": "00000000-0000-4000-8000-000000000003",
+  "computed_at": "2026-01-01T00:00:00Z",
+  "evidence_level": "predicted",
+  "fingerprint_bits": 2048,
+  "hba": 3,
+  "hbd": 1,
+  "heavy_atoms": 9,
+  "logp": 0.7637,
+  "molecular_weight": 128.12699999999995,
+  "rotatable_bonds": 0,
+  "tpsa": 46.53,
+  "units": {
+   "hba": "dimensionless",
+   "hbd": "dimensionless",
+   "logp": "dimensionless",
+   "molecular_weight": "g/mol",
+   "tpsa": "A^2"
+  }
+ }
+}

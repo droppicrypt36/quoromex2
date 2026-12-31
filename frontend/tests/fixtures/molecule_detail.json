@@ -1,0 +1,45 @@
+{
+ "chemical_class": "furanone",
+ "evidence": [],
+ "id": "00000000-0000-4000-8000-000000000002",
+ "inchikey": "UNYNVICDCJHOPO-UHFFFAOYSA-N",
+ "molecular_weight": 128.12699999999995,
+ "name": "4-hydroxy-2,5-dimethyl-3(2H)-furanone",
+ "origin": "natural_product",
+ "properties": [
+  {
+   "backend": "rdkit",
+   "backend_version": "2026.09.3",
+   "computed_at": "2026-01-01T00:00:00Z",
+   "evidence_level": "predicted",
+   "units": {
+    "hba": "dimensionless",
+    "hbd": "dimensionless",
+    "logp": "dimensionless",
+    "molecular_weight": "g/mol",
+    "tpsa": "A^2"
+   },
+   "values": {
+    "aromatic_rings": 0,
+    "hba": 3,
+    "hbd": 1,
+    "heavy_atoms": 9,
+    "logp": 0.7637,
+    "molecular_weight": 128.12699999999995,
+    "rotatable_bonds": 0,
+    "tpsa": 46.53
+   }
+  }
+ ],
+ "provenance": {
+  "evidence_level": "literature_reported",
+  "metadata": {
+   "notes": null,
+   "references": []
+  },
+  "method": null,
+  "source": "frontend fixture capture"
+ },
+ "smiles": "CC1=C(O)C(=O)OC1C",
+ "source_organism": null
+}

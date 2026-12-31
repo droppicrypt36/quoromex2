@@ -28,3 +28,31 @@ jobs:
           QUOROMEX_DATABASE_URL: sqlite:///./ci.db
       - name: Tests
         run: cd backend && python -m pytest --cov=quoromex --cov-report=term-missing
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Install dashboard test dependencies
+        run: cd frontend && npm ci
+      # The dashboard tests run against fixtures recorded from the real API.
+      # Re-recording them here and failing on a diff means an API shape change
+      # cannot land with stale fixtures still making the tests pass.
+      - name: Verify API fixtures are current
+        run: |
+          python frontend/tests/capture_fixtures.py
+          git diff --exit-code -- frontend/tests/fixtures \
+            || { echo "::error::API responses changed. Run 'make fixtures' and commit the result."; exit 1; }
+      - name: Dashboard tests
+        run: cd frontend && npm test

@@ -1,0 +1,219 @@
+{
+ "algebraic_quantities": [
+  "R"
+ ],
+ "available_metrics": [
+  "final_N",
+  "final_R",
+  "final_S",
+  "final_V",
+  "peak_N",
+  "peak_R",
+  "peak_S",
+  "peak_V",
+  "time_to_half_max_N",
+  "time_to_half_max_R",
+  "time_to_half_max_S",
+  "time_to_half_max_V"
+ ],
+ "components": [
+  {
+   "component_id": "population.logistic",
+   "description": "Abstract logistic growth of a bacterial population. Dimensionless in spirit: N is expressed in the same abstract units as the carrying capacity K and carries no organism-specific calibration.",
+   "name": "Logistic population growth",
+   "parameters": [
+    {
+     "default": 0.8,
+     "description": "Intrinsic (maximum) specific growth rate.",
+     "dimensionless": false,
+     "maximum": 10.0,
+     "minimum": 0.0,
+     "name": "r",
+     "strictly_positive": false,
+     "unit": "1/h"
+    },
+    {
+     "default": 1.0,
+     "description": "Carrying capacity in abstract population units.",
+     "dimensionless": false,
+     "maximum": 1000000000.0,
+     "minimum": 0.0,
+     "name": "K",
+     "strictly_positive": true,
+     "unit": "a.u."
+    }
+   ]
+  },
+  {
+   "component_id": "signal.linear_production_decay",
+   "description": "Per-capita constitutive signal production minus first-order signal turnover. Lumped coefficients; not measured biosynthesis rates.",
+   "name": "Linear production with first-order decay",
+   "parameters": [
+    {
+     "default": 1.0,
+     "description": "Per-capita signal production coefficient.",
+     "dimensionless": false,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "name": "alpha",
+     "strictly_positive": false,
+     "unit": "a.u./(a.u.*h)"
+    },
+    {
+     "default": 0.3,
+     "description": "First-order signal turnover: abiotic degradation, dilution and enzymatic quenching lumped together.",
+     "dimensionless": false,
+     "maximum": 1000.0,
+     "minimum": 0.0,
+     "name": "delta",
+     "strictly_positive": false,
+     "unit": "1/h"
+    }
+   ]
+  },
+  {
+   "component_id": "response.first_order",
+   "description": "Response produced in proportion to the detection function and removed by first-order turnover. V is abstract and uncalibrated.",
+   "name": "First-order biological response",
+   "parameters": [
+    {
+     "default": 1.0,
+     "description": "Maximum response production rate at full induction.",
+     "dimensionless": false,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "name": "beta",
+     "strictly_positive": false,
+     "unit": "a.u./h"
+    },
+    {
+     "default": 0.5,
+     "description": "First-order response turnover rate.",
+     "dimensionless": false,
+     "maximum": 1000.0,
+     "minimum": 0.0,
+     "name": "gamma",
+     "strictly_positive": false,
+     "unit": "1/h"
+    }
+   ]
+  },
+  {
+   "component_id": "detection.hill",
+   "description": "Phenomenological sigmoidal response R(S) = S^n/(Ks^n + S^n). Ks is the half-maximal point of the model, not a measured binding constant.",
+   "name": "Hill detection function",
+   "parameters": [
+    {
+     "default": 0.5,
+     "description": "Signal level giving half-maximal model response.",
+     "dimensionless": false,
+     "maximum": 1000000000.0,
+     "minimum": 0.0,
+     "name": "Ks",
+     "strictly_positive": true,
+     "unit": "a.u."
+    },
+    {
+     "default": 2.0,
+     "description": "Hill coefficient (steepness of the switch).",
+     "dimensionless": true,
+     "maximum": 20.0,
+     "minimum": 0.1,
+     "name": "n",
+     "strictly_positive": false,
+     "unit": "dimensionless"
+    }
+   ]
+  }
+ ],
+ "description": "Logistic growth, per-capita signal production with first-order turnover, a Hill detection function and a first-order downstream response. The reference abstract model: dN/dt = rN(1-N/K); dS/dt = aN - dS; R(S) = S^n/(Ks^n + S^n); dV/dt = bR(S) - gV.",
+ "model_id": "quorum.canonical",
+ "model_version": "1.0.0",
+ "parameters": [
+  {
+   "default": 0.8,
+   "description": "Intrinsic (maximum) specific growth rate.",
+   "dimensionless": false,
+   "maximum": 10.0,
+   "minimum": 0.0,
+   "name": "r",
+   "strictly_positive": false,
+   "unit": "1/h"
+  },
+  {
+   "default": 1.0,
+   "description": "Carrying capacity in abstract population units.",
+   "dimensionless": false,
+   "maximum": 1000000000.0,
+   "minimum": 0.0,
+   "name": "K",
+   "strictly_positive": true,
+   "unit": "a.u."
+  },
+  {
+   "default": 1.0,
+   "description": "Per-capita signal production coefficient.",
+   "dimensionless": false,
+   "maximum": 1000000.0,
+   "minimum": 0.0,
+   "name": "alpha",
+   "strictly_positive": false,
+   "unit": "a.u./(a.u.*h)"
+  },
+  {
+   "default": 0.3,
+   "description": "First-order signal turnover: abiotic degradation, dilution and enzymatic quenching lumped together.",
+   "dimensionless": false,
+   "maximum": 1000.0,
+   "minimum": 0.0,
+   "name": "delta",
+   "strictly_positive": false,
+   "unit": "1/h"
+  },
+  {
+   "default": 1.0,
+   "description": "Maximum response production rate at full induction.",
+   "dimensionless": false,
+   "maximum": 1000000.0,
+   "minimum": 0.0,
+   "name": "beta",
+   "strictly_positive": false,
+   "unit": "a.u./h"
+  },
+  {
+   "default": 0.5,
+   "description": "First-order response turnover rate.",
+   "dimensionless": false,
+   "maximum": 1000.0,
+   "minimum": 0.0,
+   "name": "gamma",
+   "strictly_positive": false,
+   "unit": "1/h"
+  },
+  {
+   "default": 0.5,
+   "description": "Signal level giving half-maximal model response.",
+   "dimensionless": false,
+   "maximum": 1000000000.0,
+   "minimum": 0.0,
+   "name": "Ks",
+   "strictly_positive": true,
+   "unit": "a.u."
+  },
+  {
+   "default": 2.0,
+   "description": "Hill coefficient (steepness of the switch).",
+   "dimensionless": true,
+   "maximum": 20.0,
+   "minimum": 0.1,
+   "name": "n",
+   "strictly_positive": false,
+   "unit": "dimensionless"
+  }
+ ],
+ "state_variables": [
+  "N",
+  "S",
+  "V"
+ ]
+}

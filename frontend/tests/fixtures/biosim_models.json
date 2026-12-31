@@ -1,0 +1,87 @@
+[
+ {
+  "is_latest": true,
+  "model_id": "quorum.autoinduced",
+  "summary": "Positive feedback on signal production; sharper switching behaviour.",
+  "tags": [
+   "abstract",
+   "feedback"
+  ],
+  "title": "Auto-induced signal production",
+  "version": "1.0.0",
+  "versions": [
+   "1.0.0"
+  ]
+ },
+ {
+  "is_latest": true,
+  "model_id": "quorum.canonical",
+  "summary": "Logistic growth, per-capita signal production with first-order turnover, a Hill detection function and a first-order downstream response. The reference abstract model: dN/dt = rN(1-N/K); dS/dt = aN - dS; R(S) = S^n/(Ks^n + S^n); dV/dt = bR(S) - gV.",
+  "tags": [
+   "reference",
+   "abstract"
+  ],
+  "title": "Canonical quorum model",
+  "version": "1.0.0",
+  "versions": [
+   "1.0.0"
+  ]
+ },
+ {
+  "is_latest": true,
+  "model_id": "quorum.exponential_growth",
+  "summary": "Unbounded growth; exercises the numerical stability checker.",
+  "tags": [
+   "abstract",
+   "testing"
+  ],
+  "title": "Exponential growth (short horizon)",
+  "version": "1.0.0",
+  "versions": [
+   "1.0.0"
+  ]
+ },
+ {
+  "is_latest": true,
+  "model_id": "quorum.linear_detection_control",
+  "summary": "Shape-assumption control for the Hill detection function.",
+  "tags": [
+   "abstract",
+   "control"
+  ],
+  "title": "Linear detection control",
+  "version": "1.0.0",
+  "versions": [
+   "1.0.0"
+  ]
+ },
+ {
+  "is_latest": true,
+  "model_id": "quorum.quenched",
+  "summary": "Canonical dynamics plus a dimensionless exploratory quenching efficacy.",
+  "tags": [
+   "abstract",
+   "quenching",
+   "exploratory"
+  ],
+  "title": "Canonical model with quenching term",
+  "version": "1.0.0",
+  "versions": [
+   "1.0.0"
+  ]
+ },
+ {
+  "is_latest": true,
+  "model_id": "quorum.signal_only",
+  "summary": "Population held constant to isolate signal and response dynamics.",
+  "tags": [
+   "abstract",
+   "submodel"
+  ],
+  "title": "Signal dynamics with fixed population",
+  "version": "1.0.0",
+  "versions": [
+   "1.0.0"
+  ]
+ }
+]

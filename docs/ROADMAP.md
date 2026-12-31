@@ -62,10 +62,12 @@ migrations apply and roll back, 205 tests pass, 95% statement coverage.
 **Done:** a complete, dependency-free dashboard (HTML + Plotly, served by
 FastAPI) covering Overview, Molecular Explorer, Protein Explorer, BIO-SIM LAB,
 Discovery Engine and Scientific Reports. Every view reads live data from the
-API. No button on it is decorative.
+API. No button on it is decorative. 49 jsdom tests run the real `app.js` against
+fixtures recorded from the real API, and CI re-records them and fails on a diff
+— see `TESTING.md`.
 
 **Not done:** the React + TypeScript + Vite + Tailwind build described in the
-project specification, and any frontend tests at all.
+project specification, and any test in a real browser.
 
 The migration is a real decision, not a formality. The current dashboard works,
 installs nothing, and is served by the same process as the API. Moving to React
@@ -82,11 +84,14 @@ as each view lands rather than afterwards.
 
 ## Remaining work, in the order it is worth doing
 
-### 1. Frontend tests
+### 1. A real-browser pass
 
-The largest gap in the suite. Whatever the frontend ends up being, it currently
-has no automated test of any kind. Even the existing HTML dashboard can be
-tested end-to-end against a running API.
+The dashboard tests run in jsdom, which is a DOM implementation rather than a
+renderer: they prove the data flow and the wiring, not that anything looks
+right. Layout, CSS regressions and whatever Plotly actually draws are untested —
+`Plotly.newPlot` is stubbed and the tests assert the data handed to it. A small
+Playwright run over the seven views would close that, and is worth more than
+porting the dashboard to React.
 
 ### 2. PostgreSQL in CI
 

@@ -40,7 +40,8 @@ Then open:
 | <http://localhost:8000/api/v1/health> | Component status, honestly reported |
 
 With `make` available, the same three steps are `make install`, `make migrate`,
-`make run`. Run the tests with `make test`.
+`make run`. Run the tests with `make test` (backend) and `make test-frontend`
+(dashboard, after `make install-frontend` once), or both with `make test-all`.
 
 With Docker, `docker compose up --build` starts PostgreSQL and the API together
 and applies the migrations.
@@ -55,7 +56,7 @@ with SQLite by default, and PostgreSQL only if you point it there.
 This is a first milestone, and the distinction matters more than the feature
 list. Nothing below is dressed up as working when it is not.
 
-**Working and tested (205 tests passing):**
+**Working and tested (205 backend tests + 49 dashboard tests passing):**
 
 - BIO-SIM engine with six registered models, verified against closed-form
   solutions where they exist (logistic growth, exponential decay of signal,
@@ -71,7 +72,9 @@ list. Nothing below is dressed up as working when it is not.
   SQLite/PostgreSQL persistence and Alembic migrations (upgrade and downgrade
   both verified).
 - A functional dashboard: every view reads live data from the API, and no
-  button on it is decorative.
+  button on it is decorative. Its tests run the real `app.js` in jsdom against
+  fixtures recorded from the real API, and CI re-records them and fails if the
+  API has changed shape.
 
 **Defined but deliberately not implemented:**
 
@@ -87,8 +90,10 @@ list. Nothing below is dressed up as working when it is not.
   dependency-free HTML + Plotly application served by FastAPI. It is complete
   and functional, but it is not the React build described in the project
   specification; that migration is Phase 006 in `docs/ROADMAP.md`.
-- **Frontend tests.** None. The dashboard was verified by hand against the
-  running API.
+- **Browser-level frontend tests.** The dashboard's 49 tests run in jsdom,
+  which is a DOM implementation and not a renderer: they prove the markup,
+  requests and wiring, not that the page looks right. `Plotly.newPlot` is
+  stubbed, so they assert the data handed to it, never the chart itself.
 
 ---
 
@@ -149,6 +154,7 @@ quoromex2/
 │   ├── migrations/        Alembic
 │   └── tests/             205 tests
 ├── frontend/              dashboard (HTML + Plotly, served by FastAPI)
+│   └── tests/             49 jsdom tests + fixtures recorded from the API
 ├── docs/
 ├── Dockerfile
 └── docker-compose.yml
