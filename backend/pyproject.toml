@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "QUOROMEX 2.0 — molecular discovery and biological simulation platform"
 readme = "../README.md"
 requires-python = ">=3.12"
-license = { text = "Proprietary" }
+license = { text = "MIT" }
 authors = [{ name = "QUOROMEX BIOTEKNIKA" }]
 
 dependencies = [

@@ -3,6 +3,19 @@
 Computational biotechnology platform for research on bacterial communication,
 quorum sensing and quorum quenching.
 
+**What it is in one line:** a FastAPI + SciPy research platform that simulates
+abstract mathematical models of bacterial communication and manages molecular
+candidate data, built so that a computational prediction can never be mistaken
+for an experimentally demonstrated effect.
+
+`Python 3.12+` · `FastAPI` · `SciPy` · `RDKit` · `PostgreSQL/SQLite` ·
+`254 tests` · `95% coverage` · `MIT`
+
+> **Status:** working first milestone, not a finished product. It contains no
+> real biological data and no experimental validation — it models equations.
+> [What runs and what does not](#what-runs-and-what-does-not) is the section
+> worth reading before anything else.
+
 Two independent engines, one shared scientific-integrity architecture:
 
 - **QUOROMEX BIO-SIM** — abstract mathematical modelling of population, signal
@@ -159,3 +172,17 @@ quoromex2/
 ├── Dockerfile
 └── docker-compose.yml
 ```
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE). Use it, fork it, build on it. If you are a
+researcher and any of it is useful, or if it is useless and you can say why,
+that feedback is worth more to this project than a star.
+
+## Contributing
+
+Issues and pull requests are welcome. Two rules, both enforced by the test
+suite rather than by review: every model parameter declares a unit, and no
+computational prediction is presented as experimental evidence.
