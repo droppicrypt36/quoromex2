@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quoromex"
+version = "0.1.0"
+description = "QUOROMEX 2.0 — molecular discovery and biological simulation platform"
+readme = "../README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "QUOROMEX BIOTEKNIKA" }]
+
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+# PostgreSQL deployment
+postgres = ["psycopg[binary]>=3.2"]
+# Molecular analytics. Without rdkit the descriptor endpoints return 503 and
+# say so; nothing is approximated in its absence.
+molecular = ["rdkit>=2024.3", "biopython>=1.83"]
+# Symbolic work on the model equations (steady states, Jacobians).
+symbolic = ["sympy>=1.12"]
+# Machine learning for candidate models. Not used by the shipped rubric, which
+# is a fixed, published, interpretable formula.
+ml = ["scikit-learn>=1.5", "torch>=2.3"]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "httpx>=0.27",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[tool.setuptools.packages.find]
+include = ["quoromex*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true

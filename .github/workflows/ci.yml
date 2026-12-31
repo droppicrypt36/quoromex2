@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r backend/requirements-dev.txt
+      - name: Lint
+        run: cd backend && python -m ruff check quoromex tests
+      - name: Verify migrations apply and roll back
+        run: |
+          cd backend
+          python -m alembic upgrade head
+          python -m alembic downgrade base
+          python -m alembic upgrade head
+        env:
+          QUOROMEX_DATABASE_URL: sqlite:///./ci.db
+      - name: Tests
+        run: cd backend && python -m pytest --cov=quoromex --cov-report=term-missing

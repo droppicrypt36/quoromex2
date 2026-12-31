@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quoromex
+      POSTGRES_PASSWORD: quoromex
+      POSTGRES_DB: quoromex
+    ports:
+      - "5432:5432"
+    volumes:
+      - quoromex_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quoromex -d quoromex"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      QUOROMEX_DATABASE_URL: postgresql+psycopg://quoromex:quoromex@db:5432/quoromex
+      QUOROMEX_ENVIRONMENT: docker
+      QUOROMEX_LOG_LEVEL: INFO
+      # Set an API key before exposing this beyond your own machine.
+      # QUOROMEX_API_KEY: change-me
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    # Migrations own the schema here; the app's create_all is for development.
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn quoromex.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  quoromex_pgdata:

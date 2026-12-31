@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QUOROMEX 2.0 — Molecular Discovery &amp; Biological Simulation</title>
+  <link rel="stylesheet" href="/static/app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body>
+  <div id="layout">
+    <aside>
+      <div class="brand">
+        <h1>QUOROMEX</h1>
+        <small>2.0 · bioteknika</small>
+      </div>
+      <nav>
+        <button data-view="overview" aria-current="page">Overview</button>
+        <button data-view="molecular" aria-current="false">Molecular Explorer</button>
+        <button data-view="proteins" aria-current="false">Protein Explorer</button>
+        <button data-view="biosim" aria-current="false">BIO-SIM LAB</button>
+        <button data-view="discovery" aria-current="false">Discovery Engine</button>
+        <button data-view="reports" aria-current="false">Scientific Reports</button>
+        <button data-view="settings" aria-current="false">Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        Predictions and experimental evidence are kept distinct throughout. Simulation
+        output describes model behaviour unless every parameter is calibrated.
+      </div>
+    </aside>
+    <main></main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
