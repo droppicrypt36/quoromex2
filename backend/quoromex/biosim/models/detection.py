@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Sequence
+from collections.abc import Sequence
 
 from ...core import units as u
 from ..parameters import ParameterSet, ParameterSpec

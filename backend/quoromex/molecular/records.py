@@ -10,7 +10,7 @@ from __future__ import annotations
 import datetime as _dt
 import re
 import uuid
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -18,14 +18,14 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from ..core.provenance import EvidenceLevel, ValidationStatus
 
 
-class CompoundOrigin(str, Enum):
+class CompoundOrigin(StrEnum):
     NATURAL_PRODUCT = "natural_product"
     SEMI_SYNTHETIC = "semi_synthetic"
     SYNTHETIC = "synthetic"
     UNKNOWN = "unknown"
 
 
-class ChemicalClass(str, Enum):
+class ChemicalClass(StrEnum):
     """Coarse classification. ``UNCLASSIFIED`` is a valid, honest answer."""
 
     FLAVONOID = "flavonoid"
@@ -81,7 +81,7 @@ class DataProvenance(BaseModel):
     source: str = Field(min_length=1, description="Database, dataset or submitter.")
     method: str | None = None
     retrieved_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     notes: str | None = None
 
@@ -104,7 +104,7 @@ class Compound(BaseModel):
     references: list[ScientificReference] = Field(default_factory=list)
     provenance: DataProvenance
     created_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
 
     @field_validator("inchikey")
@@ -149,7 +149,7 @@ class Protein(BaseModel):
     references: list[ScientificReference] = Field(default_factory=list)
     provenance: DataProvenance
     created_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
 
     @field_validator("sequence")
@@ -189,7 +189,7 @@ class MolecularProperties(BaseModel):
     aromatic_rings: int | None = Field(default=None, ge=0)
     fingerprint_bits: int | None = None
     computed_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     evidence_level: EvidenceLevel = EvidenceLevel.PREDICTED
     units: dict[str, str] = Field(

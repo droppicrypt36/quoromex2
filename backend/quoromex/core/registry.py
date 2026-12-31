@@ -8,8 +8,9 @@ identity is one thing and is recorded with every run.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from typing import Any, Callable, Iterator
+from typing import Any
 
 from ..biosim.engine import QuorumSimulationEngine
 

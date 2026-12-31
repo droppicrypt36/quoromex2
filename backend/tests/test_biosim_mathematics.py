@@ -132,7 +132,8 @@ class TestHillDetection:
         params = engine.build_parameter_set({"Ks": 0.5, "n": 3.0})
         values = [model.evaluate({"S": s}, params) for s in np.linspace(0, 100, 400)]
         assert all(0.0 <= v <= 1.0 for v in values)
-        assert all(b >= a - 1e-15 for a, b in zip(values, values[1:]))
+        # strict=False: pairing a list with its own tail is one shorter by design.
+        assert all(b >= a - 1e-15 for a, b in zip(values, values[1:], strict=False))
 
     def test_large_exponent_does_not_overflow(self):
         """A steep switch must saturate, not raise or return NaN."""
@@ -180,7 +181,8 @@ class TestCanonicalSteadyState:
         for q in (0.0, 0.25, 0.5, 0.75, 1.0):
             result = engine.simulate(conditions, {"q": q})
             finals.append(result.final_state()["V"])
-        assert all(b < a for a, b in zip(finals, finals[1:]))
+        # strict=False: pairing a list with its own tail is one shorter by design.
+        assert all(b < a for a, b in zip(finals, finals[1:], strict=False))
         assert finals[-1] == pytest.approx(0.0, abs=1e-9)
 
 

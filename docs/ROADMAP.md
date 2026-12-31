@@ -88,20 +88,14 @@ The largest gap in the suite. Whatever the frontend ends up being, it currently
 has no automated test of any kind. Even the existing HTML dashboard can be
 tested end-to-end against a running API.
 
-### 2. Branch/CI mismatch
-
-`.github/workflows/ci.yml` triggers on `main`; the repository branch is
-`master`. CI will not run until one of the two changes. A one-line fix, listed
-here because it silently disables everything else CI does.
-
-### 3. PostgreSQL in CI
+### 2. PostgreSQL in CI
 
 Tests run on SQLite. The migration is verified on SQLite too. JSONB behaviour,
 concurrent writes and PostgreSQL-specific constraints are therefore unverified.
 Adding a `postgres` service to the CI job and running the suite twice closes
 this.
 
-### 4. User accounts
+### 3. User accounts
 
 The `users` table and a password-hash column exist; there is no registration,
 login or session flow. Authentication today is a single shared `X-API-Key`
@@ -109,7 +103,7 @@ secret, and `/api/v1/health` reports when even that is unset. Anything
 multi-user — per-user candidate lists, attribution in the audit trail beyond a
 key, shared hypotheses — depends on this.
 
-### 5. AutoDock Vina integration
+### 4. AutoDock Vina integration
 
 The engine interface, result schema and configuration contract exist; calling
 it raises `EngineUnavailable`. Integrating it means shipping or requiring the
@@ -117,14 +111,14 @@ Vina binary, managing receptor preparation, and — most importantly — keeping
 the existing rule that a docking score is reported as a docking score and never
 as a binding affinity.
 
-### 6. OpenMM molecular dynamics
+### 5. OpenMM molecular dynamics
 
 Not integrated and not interfaced. The heaviest remaining item by far: it needs
 force fields, solvation, equilibration protocols and, realistically, a GPU. It
 is also the one whose results are easiest to over-interpret, so it should not
 be started before the provenance gate has been exercised on simpler evidence.
 
-### 7. Machine learning in AI Discovery
+### 6. Machine learning in AI Discovery
 
 Candidate prioritization today is a transparent, published, hand-written
 rubric — deliberately, because with no training data a model would be a
@@ -134,7 +128,7 @@ environment but unused by the code. Introduce a model only when there is real
 labelled data to train it on, and keep the rubric alongside it as the
 interpretable baseline.
 
-### 8. Declared-but-unused dependency
+### 7. Declared-but-unused dependency
 
 `biopython>=1.83` is in `requirements.txt` but nothing imports it; protein
 sequence validation is hand-rolled. Either use it for the structure-parsing

@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import datetime as _dt
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 
-class EvidenceLevel(str, Enum):
+class EvidenceLevel(StrEnum):
     """How a value came to exist, ordered from weakest to strongest."""
 
     ASSUMED = "assumed"
@@ -55,7 +55,7 @@ _EVIDENCE_RANK: dict[EvidenceLevel, int] = {
 }
 
 
-class ValidationStatus(str, Enum):
+class ValidationStatus(StrEnum):
     """Where a candidate or hypothesis stands in the validation pipeline."""
 
     UNVALIDATED = "unvalidated"
@@ -81,7 +81,7 @@ class Provenance:
     """DOIs, PMIDs or accessions. Never fabricated: an empty tuple is honest."""
 
     recorded_at: _dt.datetime = field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     notes: str | None = None
 

@@ -23,11 +23,11 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from .base import Base, GUID, JSONVariant
+from .base import GUID, Base, JSONVariant
 
 
 def _utcnow() -> _dt.datetime:
-    return _dt.datetime.now(_dt.timezone.utc)
+    return _dt.datetime.now(_dt.UTC)
 
 
 class TimestampMixin:
@@ -91,7 +91,7 @@ class Molecule(Base, TimestampMixin, ProvenanceMixin):
     origin: Mapped[str] = mapped_column(String(32), default="unknown", nullable=False)
     source_organism: Mapped[str | None] = mapped_column(String(300), nullable=True)
 
-    properties: Mapped[list["MolecularPropertyRecord"]] = relationship(
+    properties: Mapped[list[MolecularPropertyRecord]] = relationship(
         back_populates="molecule", cascade="all, delete-orphan"
     )
 
@@ -225,10 +225,10 @@ class SimulationRun(Base, TimestampMixin):
         GUID, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
 
-    parameters: Mapped[list["SimulationParameter"]] = relationship(
+    parameters: Mapped[list[SimulationParameter]] = relationship(
         back_populates="run", cascade="all, delete-orphan"
     )
-    results: Mapped[list["SimulationResultRecord"]] = relationship(
+    results: Mapped[list[SimulationResultRecord]] = relationship(
         back_populates="run", cascade="all, delete-orphan"
     )
 

@@ -15,7 +15,7 @@ from __future__ import annotations
 import datetime as _dt
 import uuid
 from abc import ABC, abstractmethod
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -23,7 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..core.provenance import EvidenceLevel
 
 
-class InteractionMethod(str, Enum):
+class InteractionMethod(StrEnum):
     DOCKING = "docking"
     MD_SIMULATION = "md_simulation"
     PHARMACOPHORE = "pharmacophore"
@@ -62,7 +62,7 @@ class InteractionAnalysis(BaseModel):
     parameters: dict[str, Any] = Field(default_factory=dict)
     evidence_level: EvidenceLevel = EvidenceLevel.PREDICTED
     computed_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     notes: str | None = None
 

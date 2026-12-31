@@ -10,11 +10,11 @@ from ...core.audit import record_event
 from ...core.provenance import EvidenceLevel
 from ...db.models import (
     CandidateRecord,
-    Molecule,
     MolecularPropertyRecord,
-    Protein as ProteinRow,
+    Molecule,
     ScientificEvidence,
 )
+from ...db.models import Protein as ProteinRow
 from ...molecular.candidates import (
     PRIORITY_WEIGHTS,
     Candidate,

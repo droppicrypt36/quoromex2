@@ -124,8 +124,5 @@ Stated plainly, because the gaps matter as much as the coverage:
 ## CI
 
 `.github/workflows/ci.yml` runs ruff, applies and rolls back the migrations,
-then runs the suite with coverage on Python 3.12.
-
-> **Note:** the workflow triggers on pushes to `main`. The local repository's
-> branch is `master`, so either rename the branch or adjust the trigger before
-> relying on CI.
+then runs the suite with coverage on Python 3.12. It triggers on pushes to
+`main`, which is this repository's branch, and on every pull request.

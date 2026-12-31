@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import uuid
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..core.provenance import EvidenceLevel, ValidationStatus
 
 
-class SafetyFlag(str, Enum):
+class SafetyFlag(StrEnum):
     """Recorded safety signals. ``NOT_ASSESSED`` is the honest default."""
 
     NOT_ASSESSED = "not_assessed"
@@ -50,11 +50,11 @@ class EvidenceRecord(BaseModel):
         description="False records evidence AGAINST the candidate; never deleted.",
     )
     recorded_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
 
     @model_validator(mode="after")
-    def _unit_required_with_value(self) -> "EvidenceRecord":
+    def _unit_required_with_value(self) -> EvidenceRecord:
         # Checked after the whole model is built, so an *omitted* unit is caught
         # as reliably as an empty one.
         if self.quantitative_value is not None and not self.quantitative_unit:
@@ -158,7 +158,7 @@ class Candidate(BaseModel):
     safety_notes: str | None = None
     validation_status: ValidationStatus = ValidationStatus.UNVALIDATED
     created_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     notes: str | None = None
 

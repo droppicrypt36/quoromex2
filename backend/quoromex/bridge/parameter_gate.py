@@ -63,7 +63,7 @@ class CalibrationRecord(BaseModel):
     references: list[str] = Field(default_factory=list)
     performed_by: str | None = None
     performed_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     independent_of_prediction: bool = Field(
         default=True,

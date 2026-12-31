@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import uuid
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..core.provenance import EvidenceLevel, ValidationStatus
 
 
-class HypothesisStatus(str, Enum):
+class HypothesisStatus(StrEnum):
     PROPOSED = "proposed"
     SIMULATED_EXPLORATORY = "simulated_exploratory"
     """A simulation has been run, but on assumed or predicted parameters."""
@@ -66,7 +66,7 @@ class BiologicalHypothesis(BaseModel):
     )
 
     created_at: _dt.datetime = Field(
-        default_factory=lambda: _dt.datetime.now(_dt.timezone.utc)
+        default_factory=lambda: _dt.datetime.now(_dt.UTC)
     )
     updated_at: _dt.datetime | None = None
     notes: str | None = None

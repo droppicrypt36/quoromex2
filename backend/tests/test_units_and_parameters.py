@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import pytest
 
-from quoromex.core import units as u
-from quoromex.core.provenance import EvidenceLevel, assumed, predicted
 from quoromex.biosim.parameters import (
     Parameter,
     ParameterError,
@@ -13,6 +11,8 @@ from quoromex.biosim.parameters import (
     ParameterSpec,
     build_parameters,
 )
+from quoromex.core import units as u
+from quoromex.core.provenance import EvidenceLevel, assumed, predicted
 
 
 class TestUnits:

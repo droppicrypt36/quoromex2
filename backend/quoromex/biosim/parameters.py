@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
-from typing import Any, Iterable, Mapping
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, replace
+from typing import Any
 
 from ..core import units as u
 from ..core.provenance import EvidenceLevel, Provenance, assumed
@@ -31,11 +32,14 @@ class ParameterSpec:
 
     def __post_init__(self) -> None:
         u.validate_unit(self.unit)
-        if self.minimum is not None and self.maximum is not None:
-            if self.minimum > self.maximum:
-                raise ParameterError(
-                    f"{self.name}: minimum {self.minimum} exceeds maximum {self.maximum}"
-                )
+        if (
+            self.minimum is not None
+            and self.maximum is not None
+            and self.minimum > self.maximum
+        ):
+            raise ParameterError(
+                f"{self.name}: minimum {self.minimum} exceeds maximum {self.maximum}"
+            )
 
     def validate(self, value: float) -> float:
         """Validate ``value`` against this spec, returning it unchanged."""
@@ -93,7 +97,7 @@ class Parameter:
     def evidence_level(self) -> EvidenceLevel:
         return self.provenance.evidence_level
 
-    def with_value(self, value: float, provenance: Provenance) -> "Parameter":
+    def with_value(self, value: float, provenance: Provenance) -> Parameter:
         return replace(self, value=value, provenance=provenance)
 
     def to_dict(self) -> dict[str, Any]:
@@ -154,7 +158,7 @@ class ParameterSet(Mapping[str, Parameter]):
 
     def replace_value(
         self, name: str, value: float, provenance: Provenance | None = None
-    ) -> "ParameterSet":
+    ) -> ParameterSet:
         """Return a new set with ``name`` set to ``value``.
 
         Without an explicit provenance the new value is recorded as

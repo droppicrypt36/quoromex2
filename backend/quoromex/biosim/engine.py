@@ -5,8 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
-from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -295,7 +296,9 @@ class QuorumSimulationEngine:
         except Exception as exc:  # pragma: no cover - solver-internal failures
             raise SimulationError(f"integration failed: {exc}") from exc
 
-        if solution.y.shape[1] != len(t_eval):
+        # Kept as an explicit block rather than a ternary: the reason the early
+        # exit is handled this way is the point, and it belongs next to the branch.
+        if solution.y.shape[1] != len(t_eval):  # noqa: SIM108
             # The solver stopped early (typically a blow-up). Keep what exists
             # and let the stability report say so, rather than silently padding.
             t_out = solution.t
@@ -322,7 +325,9 @@ class QuorumSimulationEngine:
             algebraic=algebraic,
             parameters=parameters,
             initial_conditions=dict(
-                zip(self.state_names, (float(v) for v in y0))
+                # strict=True: y0 is built from state_names, so a length
+                # mismatch here is a bug and should not pass silently.
+                zip(self.state_names, (float(v) for v in y0), strict=True)
             ),
             settings=settings,
             stability=stability,

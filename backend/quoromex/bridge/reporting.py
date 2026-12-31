@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 from ..biosim.engine import SimulationResult
 from ..biosim.export import result_manifest
@@ -41,7 +42,7 @@ def build_report(
     return {
         "title": title,
         "author": author,
-        "generated_at": _dt.datetime.now(_dt.timezone.utc).isoformat(),
+        "generated_at": _dt.datetime.now(_dt.UTC).isoformat(),
         "evidential_standing": {
             "weakest_parameter_evidence": weakest.value,
             "quantitative_biological_claim_permitted": permitted,

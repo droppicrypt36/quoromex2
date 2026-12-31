@@ -10,7 +10,7 @@ unit is a validation error, not a default.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
 class UnitError(ValueError):
@@ -56,7 +56,7 @@ _TIME_TO_HOURS: dict[str, float] = {"h": 1.0, "min": 1.0 / 60.0, "s": 1.0 / 3600
 _RATE_TO_PER_HOUR: dict[str, float] = {"1/h": 1.0, "1/min": 60.0, "1/s": 3600.0}
 
 
-class UnitKind(str, Enum):
+class UnitKind(StrEnum):
     """Coarse classification used for sanity checks on model parameters."""
 
     DIMENSIONLESS = "dimensionless"
